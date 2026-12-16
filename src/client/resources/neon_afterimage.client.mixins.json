@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.neonafterimage.mixin",
+  "client": [
+    "EntityRenderDispatcherMixin",
+    "LivingEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_afterimage",
+  "version": "${version}",
+  "name": "Neon Afterimage",
+  "description": "Client-side neon speed afterimages for your own player.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.neonafterimage.client.NeonAfterimageClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "neon_afterimage.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}
