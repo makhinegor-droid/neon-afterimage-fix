@@ -17,8 +17,6 @@ public abstract class LivingEntityRendererMixin {
     ) {
         if (!AfterimageStore.isRenderingGhost()) return;
 
-        int alpha = AfterimageStore.ghostAlpha();
-        int rgb = AfterimageStore.ghostTint() & 0x00FFFFFF;
-        cir.setReturnValue((alpha << 24) | rgb);
+        cir.setReturnValue(AfterimageStore.ghostColorArgb());
     }
 }
