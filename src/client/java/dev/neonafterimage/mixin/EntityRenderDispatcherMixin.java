@@ -23,14 +23,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class EntityRenderDispatcherMixin {
     @Unique
     private static final int[] SANDEVISTAN_PALETTE = {
-            0xFF39FF14,
-            0xFF00F5D4,
-            0xFF00BBF9,
-            0xFF7B2CBF,
-            0xFFF15BB5,
-            0xFFFF2A6D,
-            0xFFFF9E00,
-            0xFFFEE440
+            0x39FF14,
+            0x00F5D4,
+            0x00BBF9,
+            0x7B2CBF,
+            0xF15BB5,
+            0xFF2A6D,
+            0xFF9E00,
+            0xFEE440
     };
 
     @Inject(method = "extractEntity", at = @At("RETURN"))
@@ -74,14 +74,17 @@ public abstract class EntityRenderDispatcherMixin {
         for (int i = 0; i < count; i++) {
             Snapshot old = oldStates.get(i);
 
-            float lifeProgress = 1.0f - ((float) (now - old.timestampMs()) / AfterimageStore.LIFETIME_MS);
-            lifeProgress = Math.max(0.0f, Math.min(1.0f, lifeProgress));
+            float ageProgress = Math.max(0.0f, Math.min(1.0f, (float) (now - old.timestampMs()) / AfterimageStore.LIFETIME_MS));
+            float lifeProgress = 1.0f - ageProgress;
             int alpha = Math.max(5, Math.round(lifeProgress * 150));
 
-            int colorIndex = (int) ((old.timestampMs() / 120L) % SANDEVISTAN_PALETTE.length);
-            int tint = SANDEVISTAN_PALETTE[colorIndex];
+            float pos = (old.timestampMs() / 120.0f) % SANDEVISTAN_PALETTE.length;
+            int idxA = (int) Math.floor(pos) % SANDEVISTAN_PALETTE.length;
+            int idxB = (idxA + 1) % SANDEVISTAN_PALETTE.length;
+            float localT = pos - (float) Math.floor(pos);
+            int tint = AfterimageStore.lerpRgb(SANDEVISTAN_PALETTE[idxA], SANDEVISTAN_PALETTE[idxB], localT);
 
-            AfterimageStore.beginGhost(alpha, tint);
+            AfterimageStore.beginGhost(alpha, tint, ageProgress);
             try {
                 ((EntityRenderDispatcher) (Object) this).submit(
                         old.state(),
