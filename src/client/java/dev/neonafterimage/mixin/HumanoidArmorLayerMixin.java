@@ -15,7 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HumanoidArmorLayer.class)
 public abstract class HumanoidArmorLayerMixin {
-    @Inject(method = "renderArmorPiece", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "submit*", at = @At("HEAD"), cancellable = true, require = 0)
+    private void neon$cancelArmorSubmit(CallbackInfo ci) {
+        if (AfterimageStore.isRenderingGhost()) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "renderArmorPiece", at = @At("HEAD"), cancellable = true, require = 0)
     private void neon$hideArmorOnGhost(
             PoseStack poseStack,
             SubmitNodeCollector submitNodeCollector,
