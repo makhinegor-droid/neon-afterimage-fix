@@ -2,7 +2,6 @@ package dev.neonafterimage.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.neonafterimage.client.AfterimageStore;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
@@ -29,7 +28,6 @@ public abstract class HumanoidArmorLayerMixin {
             ItemStack itemStack,
             EquipmentSlot slot,
             int light,
-            HumanoidModel<?> model,
             HumanoidRenderState renderState,
             CallbackInfo ci
     ) {
