@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "neon_afterimage:item/sandevistan_mk3"
+  }
+}
