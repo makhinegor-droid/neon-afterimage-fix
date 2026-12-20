@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -41,11 +40,7 @@ public abstract class EntityRenderDispatcherMixin {
     ) {
         if (!(entity instanceof Player player)) return;
 
-        boolean hasSpeedEffect = player.hasEffect(MobEffects.SPEED);
-        var speedAttr = player.getAttribute(Attributes.MOVEMENT_SPEED);
-        boolean hasSpeedAttribute = speedAttr != null && speedAttr.getValue() > speedAttr.getBaseValue();
-
-        if ((!hasSpeedEffect && !hasSpeedAttribute) || player.isInvisible()) {
+        if (!player.hasEffect(MobEffects.SPEED) || player.isInvisible()) {
             AfterimageStore.removePlayer(player.getUUID());
             return;
         }
@@ -83,7 +78,8 @@ public abstract class EntityRenderDispatcherMixin {
             lifeProgress = Math.max(0.0f, Math.min(1.0f, lifeProgress));
             int alpha = Math.max(5, Math.round(lifeProgress * 150));
 
-            int tint = SANDEVISTAN_PALETTE[i % SANDEVISTAN_PALETTE.length];
+            int colorIndex = (int) ((old.timestampMs() / 120L) % SANDEVISTAN_PALETTE.length);
+            int tint = SANDEVISTAN_PALETTE[colorIndex];
 
             AfterimageStore.beginGhost(alpha, tint);
             try {
