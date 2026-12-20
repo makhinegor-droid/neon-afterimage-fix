@@ -3,7 +3,8 @@
   "package": "dev.neonafterimage.mixin",
   "client": [
     "EntityRenderDispatcherMixin",
-    "LivingEntityRendererMixin"
+    "LivingEntityRendererMixin",
+    "HumanoidArmorLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
